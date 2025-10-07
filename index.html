@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Rinologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .quiz-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+        .quiz-card:hover {
+            transform: translateY(-5px);
+        }
+        .option {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: #4299e1;
+        }
+        .option.selected {
+            background-color: #ebf8ff;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5);
+        }
+        .option.correct {
+            background-color: #c6f6d5;
+            border-color: #38a169;
+        }
+        .option.incorrect {
+            background-color: #fed7d7;
+            border-color: #e53e3e;
+        }
+        .comment {
+            border-left-width: 4px;
+            padding-left: 12px;
+            margin-top: 8px;
+        }
+        .comment-correct {
+            border-color: #38a169;
+            background-color: #f0fff4;
+        }
+        .comment-incorrect {
+            border-color: #e53e3e;
+            background-color: #fff5f5;
+        }
+        .comment-neutral {
+            border-color: #cbd5e0;
+            background-color: #f7fafc;
+        }
+        .btn {
+            background-color: #3182ce;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #2b6cb0;
+        }
+        .btn:disabled {
+            background-color: #a0aec0;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Quiz Avançado de Rinologia</h1>
+            <p class="text-md text-gray-600 mt-2">Teste seus conhecimentos em Rinite e Conjuntivite Alérgica.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- As questões do quiz serão inseridas aqui pelo JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const quizData = [
+            // Bloco 1
+            {
+                question: "1. Um lactente de 10 meses é levado ao pediatra com quadro de obstrução nasal crônica, respiração oral e episódios recorrentes de otite média secretora. A mãe, atópica, suspeita de rinite alérgica. De acordo com os conceitos da marcha atópica e a epidemiologia da rinite alérgica, qual a conduta e o raciocínio clínico mais adequados?",
+                options: {
+                    a: "Iniciar imediatamente um corticoide tópico nasal e solicitar IgE específica para ácaros, pois a rinite alérgica é a principal hipótese diagnóstica, sendo comum nesta faixa etária.",
+                    b: "Considerar a rinite alérgica como diagnóstico diferencial, mas priorizar a investigação de hipertrofia de adenoide e rinossinusite crônica, visto que a sensibilização alérgica significativa é incomum antes dos 2 anos de vida.",
+                    c: "Diagnosticar rinite alérgica com base na história familiar positiva e nos sintomas clínicos, iniciando tratamento com anti-histamínico de segunda geração e imunoterapia para prevenir a progressão da marcha atópica.",
+                    d: "Descartar a possibilidade de rinite alérgica, pois a \"teoria da higiene\" postula que exposições precoces a alérgenos intradomiciliares conferem proteção, e focar exclusivamente em causas infecciosas."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. A rinite alérgica é incomum nesta faixa etária, portanto não é a principal hipótese. A investigação de outras causas, como hipertrofia de adenoide, deve ser priorizada antes de iniciar corticoterapia específica.",
+                    b: "Correto. O documento enfatiza que a rinite alérgica é rara antes dos 2 anos de vida, pois necessita de tempo de exposição para a sensibilização ocorrer. Em lactentes com obstrução nasal crônica e otites, a hipertrofia de adenoide é um diagnóstico diferencial principal e muito mais prevalente.",
+                    c: "Incorreto. O diagnóstico não pode ser fechado apenas com base na história familiar. A imunoterapia é inadequada para esta idade e para um diagnóstico não confirmado.",
+                    d: "Incorreto. Embora a rinite alérgica não seja a principal hipótese, não deve ser completamente descartada, mas sim mantida como diagnóstico diferencial. A \"teoria da higiene\" é mais complexa e não justifica o descarte total."
+                }
+            },
+            {
+                question: "2. Durante a fase de sensibilização da rinite alérgica, a interação entre diversas células e citocinas é crucial. Qual das seguintes sequências descreve com maior precisão o evento central que leva à produção de IgE específica e à sensibilização de mastócitos?",
+                options: {
+                    a: "O alérgeno ativa diretamente plasmócitos, que produzem IgE. A IgE, por sua vez, ativa linfócitos T CD4+ para se diferenciarem em Th2, os quais liberam IL-5 para recrutar eosinófilos.",
+                    b: "Células dendríticas processam o alérgeno e o apresentam a linfócitos Th2, que liberam IL-13, estimulando a troca de classe de imunoglobulina nos linfócitos B para IgA e sensibilizando basófilos.",
+                    c: "O epitélio nasal libera alarminas (TSLP, IL-25) que ativam células ILC2. Estas liberam IL-4, que induz a diferenciação de linfócitos T CD4+ em Th2 e promove a troca de classe para IgE nos linfócitos B.",
+                    d: "A ruptura do epitélio nasal pelo alérgeno estimula a produção de histamina por basófilos, que atrai células dendríticas. Estas apresentam o alérgeno a linfócitos T CD4+, que, na presença de IL-4, se diferenciam em Th2, ativando linfócitos B para produzir IgE."
+                },
+                correctAnswer: 'd',
+                comments: {
+                    a: "Incorreto. A sequência está invertida. A ativação de linfócitos T CD4+ e sua diferenciação em Th2 precedem a ativação dos plasmócitos para produzir IgE.",
+                    b: "Incorreto. A troca de classe de imunoglobulina estimulada por IL-4 e IL-13 na rinite alérgica é para IgE, não para IgA. A IgA está mais associada à imunidade de mucosas em outros contextos.",
+                    c: "Incorreto. Esta sequência descreve a via da imunidade inata, que contribui para a inflamação tipo 2. No entanto, a pergunta foca no evento central da resposta adaptativa que leva à produção de IgE, que é a interação célula dendrítica-linfócito T.",
+                    d: "Correto. Esta alternativa descreve a sequência canônica da resposta adaptativa na sensibilização alérgica: a célula dendrítica (APC) apresenta o alérgeno ao linfócito T CD4+, que se diferencia em Th2 e, através de citocinas como a IL-4, induz o linfócito B a produzir IgE específica."
+                }
+            },
+            {
+                question: "3. Um paciente com rinite alérgica persistente relata que, após a exposição contínua a alérgenos em sua casa, passou a ter crises de espirros e coriza com estímulos como ar frio e perfumes, os quais antes não o afetavam. Este fenômeno de hiper-responsividade a estímulos inespecíficos é mais bem explicado por:",
+                options: {
+                    a: "Uma mutação genética induzida pela inflamação crônica nos receptores do nervo trigêmeo, tornando-os permanentemente hipersensíveis.",
+                    b: "Um processo de \"up-regulation\" no centro do reflexo da tosse no sistema nervoso central, que se torna hipersensível e desencadeia espirros reflexos.",
+                    c: "A exposição contínua ao alérgeno leva a uma hipertrofia irreversível da mucosa e a uma redução do limiar de ativação dos mastócitos e terminações nervosas locais.",
+                    d: "O esgotamento dos mediadores pré-formados nos mastócitos, que passam a liberar citocinas pró-inflamatórias em resposta a estímulos físicos em vez de alérgenos."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. O processo é funcional e inflamatório, não uma mutação genética.",
+                    b: "Incorreto. Este mecanismo descreve a tosse associada à rinite, não a hiper-responsividade nasal a estímulos inespecíficos como odores e temperatura.",
+                    c: "Correto. O texto afirma que a exposição contínua ao alérgeno leva a uma hiper-responsividade a estímulos inespecíficos. Isso ocorre por uma diminuição do limiar de ativação das células (mastócitos) e nervos locais, associada a alterações inflamatórias crônicas na mucosa.",
+                    d: "Incorreto. Não ocorre um esgotamento de mediadores; pelo contrário, a mucosa está em um estado \"preparado\" (priming), necessitando de um estímulo menor para degranular."
+                }
+            },
+            {
+                question: "4. A resposta imune na rinite alérgica é classicamente dividida em fases. A fase tardia, que ocorre de 4 a 24 horas após a exposição ao alérgeno, é clinicamente caracterizada por congestão nasal intensa. O principal mecanismo subjacente a esta manifestação é:",
+                options: {
+                    a: "A liberação contínua e sustentada de histamina a partir dos grânulos de mastócitos, mantendo a vasodilatação por até 24 horas.",
+                    b: "O pico de ação da IgE sérica, que atinge sua máxima concentração horas após o contato com o alérgeno, ativando receptores em toda a mucosa.",
+                    c: "O influxo de eosinófilos e linfócitos para a mucosa nasal e a liberação local de mediadores como leucotrienos e citocinas, que promovem inflamação e edema.",
+                    d: "A ativação do sistema complemento pela via alternativa, desencadeada pela lesão epitelial, resultando em edema e quimiotaxia de neutrófilos."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. A histamina é o mediador principal da fase imediata (minutos a 1-2 horas). A fase tardia é dominada por outros mediadores e pela resposta celular.",
+                    b: "Incorreto. A IgE já está presente na superfície dos mastócitos. A sua concentração sérica não tem um pico de ação que explique a fase tardia.",
+                    c: "Correto. A fase tardia é uma fase celular. O influxo de células inflamatórias (eosinófilos, basófilos, linfócitos T) e a produção de mediadores como leucotrienos são os responsáveis pela inflamação sustentada, edema e, consequentemente, pela congestão nasal proeminente.",
+                    d: "Incorreto. O sistema complemento não é o mecanismo primário na fisiopatologia da hipersensibilidade tipo I, que rege a rinite alérgica."
+                }
+            },
+             {
+                question: "5. Considerando os fatores de risco para o desenvolvimento da rinite alérgica, qual dos perfis abaixo apresenta a maior probabilidade de desenvolver a doença, com base nos dados do documento?",
+                options: {
+                    a: "Criança de 7 anos, nascida de parto normal, em aleitamento materno exclusivo até os 6 meses, residente em área rural com alta exposição a endotoxinas bacterianas.",
+                    b: "Adolescente de 15 anos, de classe econômica baixa, sem história familiar de atopia, cujos pais são trabalhadores rurais e não fumantes.",
+                    c: "Criança de 5 anos, com diagnóstico de dermatite atópica desde o primeiro ano de vida, cujos pais são atópicos, com níveis de IgE total de 150 UI/mL, e que vive em um apartamento com fumantes.",
+                    d: "Adulto de 30 anos, sem histórico de atopia na infância, que se mudou para uma casa com mofo e desenvolveu sintomas nasais persistentes após 3 meses."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. Este perfil apresenta múltiplos fatores de proteção segundo a \"teoria da higiene\", como residir em área rural e ter parto normal.",
+                    b: "Incorreto. Este perfil não apresenta os principais fatores de risco, como história familiar de atopia ou classe econômica alta.",
+                    c: "Correto. Esta alternativa reúne múltiplos fatores de risco mencionados no texto: história pessoal de atopia (dermatite), história familiar de atopia (pais), IgE total > 100 UI/mL em menores de 6 anos e exposição ao tabaco (fumantes em casa).",
+                    d: "Incorreto. Embora a exposição ao mofo seja um gatilho, a ausência de histórico pessoal ou familiar de atopia diminui a probabilidade de ser rinite alérgica em comparação com o perfil C."
+                }
+            },
+            // Bloco 2
+            {
+                question: "6. Um paciente de 8 anos apresenta-se com respiração bucal crônica, roncos noturnos, voz anasalada e alterações no desenvolvimento orofacial, incluindo palato ogival e má oclusão dentária. Ao exame, observa-se a \"fáscies adenoideana\". Qual a relação mais precisa entre a rinite alérgica e este quadro clínico?",
+                options: {
+                    a: "A inflamação crônica da rinite alérgica induz diretamente a hiperplasia do tecido linfoide da tonsila faríngea (adenoide) e altera o crescimento ósseo facial.",
+                    b: "A obstrução nasal persistente, causada pela inflamação e edema dos cornetos na rinite alérgica, força a respiração bucal, que, por sua vez, modela anormalmente as estruturas orofaciais durante o crescimento.",
+                    c: "A rinite alérgica causa disfunção tubária, levando a otites de repetição, o que afeta o desenvolvimento da mandíbula e do palato por mecanismos reflexos neurológicos.",
+                    d: "As alterações da \"fáscies adenoideana\" são, na verdade, a causa da rinite alérgica, pois a anatomia facial desfavorável predispõe à impactação de alérgenos na mucosa nasal."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. Embora a inflamação possa contribuir para a hiperplasia adenoideana, a principal causa das alterações faciais é a consequência mecânica da respiração bucal, e não um efeito direto da inflamação sobre o osso.",
+                    b: "Correto. A relação causal é: Rinite Alérgica → Obstrução Nasal Crônica → Respiração Bucal de Suplência → Alterações no Crescimento Orofacial. A falta do fluxo de ar pelo nariz e a postura de boca aberta alteram as forças musculares e a pressão sobre o palato, levando às deformidades descritas.",
+                    c: "Incorreto. A disfunção tubária e otites são comorbidades, mas não são o mecanismo principal que causa as alterações da fáscies adenoideana.",
+                    d: "Incorreto. A causalidade está invertida. A obstrução nasal crônica leva às alterações faciais, e não o contrário."
+                }
+            },
+             {
+                question: "7. A tosse crônica é uma comorbidade frequentemente associada à rinite alérgica. O mecanismo fisiopatológico que explica a tosse nestes pacientes, conforme descrito no material, envolve:",
+                options: {
+                    a: "O gotejamento pós-nasal de muco inflamatório que irrita quimicamente os receptores da tosse localizados na laringe e na faringe.",
+                    b: "Uma sensibilização periférica das fibras C nasais (ramo do trigêmeo) pela inflamação local, que envia sinais aferentes ao SNC, resultando em uma hipersensibilidade do centro da tosse.",
+                    c: "A aspiração de micropartículas de alérgenos da cavidade nasal para a via aérea inferior, desencadeando um reflexo de tosse protetor mediado pelo nervo vago.",
+                    d: "A coexistência obrigatória de asma subclínica em todos os pacientes com rinite e tosse, sendo a tosse a única manifestação da hiper-responsividade brônquica."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. Embora o gotejamento pós-nasal possa contribuir, o documento destaca um mecanismo neurológico específico como central para a tosse na rinite alérgica.",
+                    b: "Correto. O documento apresenta um esquema específico sobre este mecanismo neurológico. A inflamação nasal estimula o nervo trigêmeo, que envia sinais ao tronco encefálico, causando um \"up-regulation\" (hipersensibilidade) do centro medular da tosse, tornando-o mais reativo a estímulos.",
+                    c: "Incorreto. Este não é o mecanismo principal descrito para a tosse crônica associada à rinite isolada.",
+                    d: "Incorreto. A asma é uma comorbidade importante e deve ser investigada, mas a rinite por si só pode causar tosse pelo mecanismo neurológico, não sendo obrigatória a coexistência de asma."
+                }
+            },
+            {
+                question: "8. Durante a rinoscopia de um paciente com sintomas crônicos de rinite, o achado de uma mucosa nasal pálida, edemaciada, com hipertrofia das conchas nasais é mais sugestivo de:",
+                options: {
+                    a: "Rinossinusite bacteriana aguda, devido à estase de secreção e reação inflamatória intensa.",
+                    b: "Rinite alérgica crônica, refletindo o edema persistente e a vasoconstrição relativa em detrimento da hiperemia aguda.",
+                    c: "Uso abusivo de descongestionantes tópicos (rinite medicamentosa), que leva à atrofia e palidez da mucosa.",
+                    d: "Rinite viral em fase inicial, caracterizada pela intensa resposta inflamatória local antes do aparecimento da secreção purulenta."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. A rinossinusite bacteriana e a rinite viral (D) tipicamente cursam com mucosa hiperemiada (vermelha) e não pálida.",
+                    b: "Correto. O texto diferencia os achados da rinoscopia, apontando que a rinite crônica se caracteriza por uma mucosa pálida ou violácea devido ao edema persistente, que compromete a microcirculação.",
+                    c: "Incorreto. A rinite medicamentosa por uso abusivo de descongestionantes tópicos cursa com uma mucosa intensamente hiperemiada e edemaciada (vermelho-viva) devido ao efeito rebote de vasodilatação.",
+                    d: "Incorreto. Quadros virais agudos são caracterizados por intensa hiperemia da mucosa."
+                }
+            },
+            {
+                question: "9. Um médico solicita um \"Prick Test\" e um \"Patch Test\" para um paciente com queixas de rinite e lesões de pele. Qual das afirmações abaixo diferencia corretamente os dois testes em sua indicação e mecanismo?",
+                options: {
+                    a: "Ambos avaliam a hipersensibilidade tipo I mediada por IgE, mas o \"Prick Test\" é usado para alérgenos inalatórios e o \"Patch Test\" para alérgenos alimentares.",
+                    b: "O \"Prick Test\" detecta hipersensibilidade imediata (tipo I, mediada por IgE) com leitura em 20 minutos, sendo indicado para rinite, enquanto o \"Patch Test\" detecta hipersensibilidade tardia (tipo IV, celular) com leitura em 48-96 horas, indicado para dermatite de contato.",
+                    c: "O \"Prick Test\" é realizado nas costas com leitura em 72 horas para avaliar rinite ocupacional, e o \"Patch Test\" é feito no antebraço com leitura imediata para urticária de contato.",
+                    d: "O \"Patch Test\" é o padrão-ouro para o diagnóstico de rinite alérgica local, enquanto o \"Prick Test\" é utilizado apenas para confirmar sensibilização em pacientes com asma."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. O Patch Test avalia hipersensibilidade tipo IV (celular), e não tipo I (IgE).",
+                    b: "Correto. Esta alternativa descreve com exatidão a indicação, o mecanismo imunológico e o tempo de leitura de cada teste, conforme o padrão da prática alergológica.",
+                    c: "Incorreto. As informações de local e tempo de leitura estão trocadas e incorretas para ambos os testes.",
+                    d: "Incorreto. O padrão-ouro para rinite alérgica local é o Teste de Provocação Nasal. O Prick Test é fundamental na investigação de rinite alérgica comum, não apenas na asma."
+                }
+            },
+            {
+                question: "10. De acordo com o fluxograma diagnóstico para rinite crônica apresentado, um paciente com história clínica sugestiva de rinite alérgica, \"Prick Test\" negativo para os alérgenos suspeitos, mas com um Teste de Provocação Nasal (TPNe) positivo para esses mesmos alérgenos, receberá o diagnóstico de:",
+                options: {
+                    a: "Rinite Não Alérgica.",
+                    b: "Rinite Alérgica Mista.",
+                    c: "Rinite Alérgica Dual.",
+                    d: "Rinite Alérgica Local."
+                },
+                correctAnswer: 'd',
+                comments: {
+                    a: "Incorreto. Se o TPNe é positivo, há uma resposta alérgica, descartando Rinite Não Alérgica.",
+                    b: "Incorreto. Rinite Alérgica Mista, no fluxograma, envolve TPNe positivo para alérgenos já positivos no Prick Test e negativo para outros.",
+                    c: "Incorreto. Rinite Alérgica Dual envolve positividade no TPNe tanto para alérgenos positivos quanto negativos no Prick Test.",
+                    d: "Correto. O fluxograma é claro: uma história sugestiva com Prick Test (ou IgE sérica) negativo, seguida por um Teste de Provocação Nasal positivo para o alérgeno clinicamente relevante, define o quadro de Rinite Alérgica Local. A reação mediada por IgE ocorre apenas na mucosa nasal, sem sensibilização sistêmica detectável."
+                }
+            },
+            // Bloco 3
+            {
+                question: "11. Um piloto de avião de 45 anos procura atendimento por rinite alérgica intermitente, com crises de espirros e prurido nasal principalmente quando visita parentes com animais. Ele necessita de um medicamento de ação rápida e que não cause sedação ou alteração de performance. Qual seria a escolha terapêutica mais apropriada?",
+                options: {
+                    a: "Hidroxizina oral, 1 hora antes da exposição, por seu potente efeito anti-histamínico e rápido início de ação.",
+                    b: "Pseudoefedrina oral em monoterapia, para garantir que não haja sonolência e tratar a congestão, que é o sintoma mais incapacitante.",
+                    c: "Um anti-histamínico de segunda geração, como a Bilastina ou Fexofenadina, pois possuem baixo potencial de sedação e devem ser administrados com distância das refeições para garantir a biodisponibilidade.",
+                    d: "Dexclorfeniramina associada a um descongestionante, pois a combinação trata todos os sintomas de forma eficaz e os efeitos colaterais são mínimos em adultos saudáveis."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. Hidroxizina é um anti-histamínico de primeira geração com forte efeito sedativo, sendo contraindicado para um piloto em atividade.",
+                    b: "Incorreto. As queixas principais são espirros e prurido, sintomas mal controlados pela pseudoefedrina, que atua primariamente na congestão. Além disso, descongestionantes podem causar irritabilidade e palpitações.",
+                    c: "Correto. Anti-histamínicos de segunda geração são a escolha ideal por não causarem sedação. A menção à Bilastina/Fexofenadina e a necessidade de administração longe de alimentos (conforme tabela do documento) tornam esta a alternativa mais completa e precisa.",
+                    d: "Incorreto. Dexclorfeniramina é um anti-histamínico de primeira geração e causa sedação, sendo inadequado para a profissão do paciente."
+                }
+            },
+            {
+                question: "12. Uma mãe administra oximetazolina (descongestionante nasal tópico) a seu filho de 1 ano, contra a orientação médica, por mais de 7 dias consecutivos. Além do risco de rinite medicamentosa, qual é o principal risco sistêmico associado ao uso de descongestionantes tópicos, especialmente em lactentes, em caso de doses excessivas?",
+                options: {
+                    a: "Hipertensão arterial severa, taquicardia e agitação psicomotora devido ao efeito α-adrenérgico sistêmico.",
+                    b: "Depressão do SNC, bradicardia, hipotermia e sonolência, podendo evoluir para coma, por um efeito paradoxal em crianças pequenas.",
+                    c: "Insuficiência renal aguda por vasoconstrição da artéria renal e redução do fluxo plasmático renal.",
+                    d: "Perfuração do septo nasal e destruição do epitélio ciliar, que são efeitos sistêmicos decorrentes da absorção do fármaco."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. Estes são os efeitos colaterais mais comuns em adultos, mas a intoxicação grave em lactentes cursa com o quadro oposto, de depressão do SNC.",
+                    b: "Correto. O documento descreve especificamente a clínica da intoxicação aguda por derivados imidazólicos (nafazolina, oximetazolina) em lactentes. O quadro pode ser paradoxal, cursando com depressão do SNC, sonolência, bradicardia e hipotermia, configurando uma emergência médica.",
+                    c: "Incorreto. Embora a vasoconstrição seja sistêmica, a insuficiência renal aguda não é a complicação mais frequente ou descrita.",
+                    d: "Incorreto. Estes são efeitos locais graves do uso crônico, mas não os principais riscos sistêmicos da intoxicação aguda."
+                }
+            },
+            {
+                question: "13. Ao comparar as características farmacológicas dos anti-histamínicos H1 de segunda geração, qual das seguintes afirmações está correta com base nas tabelas fornecidas?",
+                options: {
+                    a: "A Loratadina e a Desloratadina não requerem ajuste de dose em pacientes com insuficiência renal ou hepática, sendo as mais seguras para esse perfil de paciente.",
+                    b: "A Cetirizina possui o início de ação mais rápido entre os listados (0.7h) e, junto com a Levocetirizina, é classificada como categoria B para uso na gestação, indicando maior segurança relativa.",
+                    c: "A Fexofenadina e a Bilastina têm sua biodisponibilidade aumentada quando ingeridas com sucos de frutas, como laranja e toranja, devido à interação com a glicoproteína P (Pgp).",
+                    d: "A Rupatadina é o único anti-histamínico de segunda geração que não sofre interação com alimentos e possui meia-vida curta, exigindo múltiplas doses diárias."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. A tabela indica que Loratadina e Desloratadina requerem ajuste de dose em casos de insuficiência renal (IR) e insuficiência hepática (IH).",
+                    b: "Correto. A análise das tabelas confirma que a Cetirizina e a Levocetirizina têm início de ação rápido (0.7h) e são as únicas classificadas como Categoria B na gestação, enquanto as outras são Categoria C ou têm dados limitados.",
+                    c: "Incorreto. A tabela menciona que a biodisponibilidade da Fexofenadina e Bilastina pode ser modificada (geralmente reduzida) pela ingestão concomitante com sucos que são substratos da Pgp.",
+                    d: "Incorreto. A tabela mostra que a Rupatadina tem tempo de ação de 24 horas, não necessitando de múltiplas doses diárias."
+                }
+            },
+            {
+                question: "14. Um paciente idoso, de 75 anos, com hipertensão controlada e glaucoma de ângulo fechado, apresenta-se com rinite alérgica persistente. Qual das opções terapêuticas abaixo representa a maior contraindicação para este paciente?",
+                options: {
+                    a: "Budesonida spray nasal.",
+                    b: "Levocetirizina oral.",
+                    c: "Pseudoefedrina oral.",
+                    d: "Lavagem nasal com solução salina hipertônica."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. Corticoides nasais têm ação predominantemente tópica e são seguros nestes pacientes, sendo frequentemente a primeira escolha para idosos.",
+                    b: "Incorreto. Anti-histamínicos de segunda geração são seguros em pacientes com hipertensão e glaucoma.",
+                    c: "Correto. A pseudoefedrina é um agente α-adrenérgico com ação sistêmica que pode aumentar a pressão arterial, causar taquicardia e, crucialmente, pode precipitar uma crise de glaucoma agudo em pacientes com ângulo fechado. É uma contraindicação formal.",
+                    d: "Incorreto. A lavagem nasal é uma medida segura e benéfica, sem contraindicações neste cenário."
+                }
+            },
+            {
+                question: "15. A associação de um anti-histamínico de primeira geração com um descongestionante oral, como a associação de Bromofeniramina e Fenilefrina, é frequentemente utilizada. Qual a principal justificativa para se preferir associações com anti-histamínicos de segunda geração (ex: Loratadina + Pseudoefedrina) no tratamento da rinite alérgica?",
+                options: {
+                    a: "A potência anti-inflamatória dos anti-histamínicos de segunda geração é superior, atuando de forma sinérgica com os descongestionantes para reduzir o edema da mucosa.",
+                    b: "As associações com fármacos de segunda geração são mais baratas e possuem maior disponibilidade no mercado farmacêutico.",
+                    c: "A ausência de efeitos anticolinérgicos e sedativos significativos nos anti-histamínicos de segunda geração, resultando em um perfil de segurança e tolerabilidade muito superior, especialmente para idosos e trabalhadores.",
+                    d: "Apenas os anti-histamínicos de segunda geração possuem efeito comprovado sobre a congestão nasal, tornando a associação com descongestionante redundante, mas ainda assim utilizada."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. A principal diferença não está na potência anti-inflamatória, mas no perfil de segurança.",
+                    b: "Incorreto. Questões de custo e disponibilidade variam e não são a principal justificativa clínica.",
+                    c: "Correto. A grande vantagem dos anti-histamínicos de segunda geração é o seu perfil de segurança. Eles não atravessam a barreira hematoencefálica significativamente, resultando em mínimos ou nulos efeitos sedativos. Além disso, possuem poucos efeitos anticolinérgicos (boca seca, retenção urinária), o que os torna muito mais seguros e toleráveis.",
+                    d: "Incorreto. Anti-histamínicos orais, em geral, têm pouco efeito sobre a congestão. A necessidade da associação com descongestionante é justamente para tratar este sintoma."
+                }
+            },
+            // Bloco 4
+            {
+                question: "16. Os corticosteroides tópicos nasais são considerados a terapia de primeira linha para rinite alérgica persistente moderada a grave. O que melhor explica a alta eficácia e o perfil de segurança de agentes modernos como o Furoato de Mometasona e o Furoato de Fluticasona?",
+                options: {
+                    a: "Sua baixa afinidade pelo receptor de glicocorticoide, o que minimiza os efeitos sistêmicos, mas exige doses mais altas e frequentes.",
+                    b: "Sua alta biodisponibilidade sistêmica (acima de 40%), que permite um efeito anti-inflamatório potente não só no nariz, mas também em comorbidades como a asma.",
+                    c: "Sua alta lipofilicidade, alta potência e extensa inativação de primeira passagem hepática, resultando em baixíssima biodisponibilidade sistêmica (<0.5%) e, consequentemente, menor risco de efeitos adversos.",
+                    d: "Sua meia-vida curta e baixo volume de distribuição, que impedem o acúmulo do fármaco no organismo, mesmo com o uso de doses supraterapêuticas."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. Eles possuem alta afinidade pelo receptor, o que garante sua alta potência em doses baixas.",
+                    b: "Incorreto. Sua segurança reside justamente na baixíssima, e não alta, biodisponibilidade sistêmica. Corticoides mais antigos, como a beclometasona, tinham biodisponibilidade mais elevada.",
+                    c: "Correto. A tabela de corticosteroides no documento mostra que agentes como Mometasona e Fluticasona possuem biodisponibilidade muito baixa (<0.1% a <1%), alta afinidade pelo receptor (alta potência) e passam por extensa inativação de primeira passagem no fígado. Essa combinação (ação local potente com absorção sistêmica mínima) é o que define sua eficácia e segurança.",
+                    d: "Incorreto. Eles possuem meia-vida longa, o que permite a posologia de uma vez ao dia, e alto volume de distribuição, características relacionadas à sua alta lipofilicidade."
+                }
+            },
+             {
+                question: "17. O Montelucaste, um antagonista dos receptores de leucotrienos cisteínicos, é uma opção terapêutica na rinite alérgica. Em qual dos seguintes cenários clínicos seu uso seria mais particularmente indicado?",
+                options: {
+                    a: "Em um paciente com rinite alérgica intermitente leve, como monoterapia para alívio rápido de crises agudas de espirros e coriza.",
+                    b: "Em um paciente com rinite alérgica e asma coexistentes, como terapia adjuvante ao corticoide inalatório e/ou nasal, visando o controle de ambas as condições.",
+                    c: "Em um paciente idoso com polifarmácia, como substituto dos anti-histamínicos, por não apresentar absolutamente nenhuma interação medicamentosa.",
+                    d: "Durante a gestação, como a única terapia farmacológica comprovadamente segura e eficaz para o controle da congestão nasal."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. O Montelucaste não é uma medicação de alívio rápido; é um tratamento de controle, e sua eficácia para os sintomas nasais é geralmente inferior à dos anti-histamínicos e corticoides nasais.",
+                    b: "Correto. O documento menciona especificamente que os antagonistas de leucotrienos são uma opção de tratamento para pacientes com rinite e asma concomitantes. Isso se deve ao fato de os leucotrienos serem mediadores importantes na fisiopatologia de ambas as doenças da via aérea.",
+                    c: "Incorreto. O Montelucaste possui interações medicamentosas (é metabolizado via CYP) e não é isento de efeitos adversos, incluindo eventos neuropsiquiátricos.",
+                    d: "Incorreto. Seu uso na gestação deve ser criterioso e não é considerado a primeira linha ou a única opção segura."
+                }
+            },
+            {
+                question: "18. A imunoterapia com alérgenos é o único tratamento capaz de modificar a história natural da rinite alérgica. Qual é o principal mecanismo de ação que justifica esse efeito?",
+                options: {
+                    a: "A indução de uma depleção completa dos mastócitos e basófilos na mucosa nasal, impedindo futuras reações alérgicas.",
+                    b: "O bloqueio permanente dos receptores de IgE (FcεRI) em todas as células efetoras, tornando-as insensíveis ao alérgeno.",
+                    c: "A indução de anergia ou tolerância nos linfócitos T específicos para o alérgeno, com aumento de linfócitos T reguladores (Treg) e produção de anticorpos bloqueadores como IgG4.",
+                    d: "A estimulação da produção massiva de anticorpos IgA na mucosa, que neutralizam o alérgeno antes que ele possa interagir com a IgE."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. A imunoterapia não depletas as células efetoras, mas sim modula a sua resposta.",
+                    b: "Incorreto. Não ocorre um bloqueio permanente dos receptores de IgE. A modulação é mais complexa e a nível de regulação da resposta imune.",
+                    c: "Correto. A imunoterapia age modificando a resposta imune ao alérgeno. O mecanismo central é a indução de tolerância imunológica. Isso envolve a geração de linfócitos T reguladores (Treg) que suprimem a resposta Th2, e a mudança na produção de anticorpos, com um aumento de IgG4 (um anticorpo \"bloqueador\" que compete com a IgE pelo alérgeno).",
+                    d: "Incorreto. Embora possa haver algum aumento de IgA, o principal mecanismo envolve a indução de tolerância via células Treg e a produção de IgG4."
+                }
+            },
+            {
+                question: "19. A lavagem nasal com solução salina é uma medida simples e eficaz no tratamento da rinite alérgica. Qual das opções abaixo descreve um mecanismo de ação que NÃO é atribuído a essa prática?",
+                options: {
+                    a: "Estabilização da membrana dos mastócitos, impedindo a liberação de histamina e outros mediadores inflamatórios.",
+                    b: "Remoção mecânica de crostas, muco e alérgenos impactados na superfície da mucosa nasal.",
+                    c: "Diluição de mediadores químicos pró-inflamatórios presentes no muco, como citocinas e leucotrienos.",
+                    d: "Estímulo direto ao batimento ciliar, melhorando o clearance mucociliar e a função de defesa da mucosa."
+                },
+                correctAnswer: 'a',
+                comments: {
+                    a: "Correto (por ser o mecanismo não atribuído). A lavagem nasal não possui um efeito farmacológico de estabilização da membrana dos mastócitos; essa ação é característica de medicamentos como o cromoglicato de sódio.",
+                    b: "Incorreto (por ser um mecanismo de ação). Este é um dos principais benefícios da lavagem nasal, a limpeza física da mucosa.",
+                    c: "Incorreto (por ser um mecanismo de ação). Ao lavar, a solução salina dilui os mediadores inflamatórios presentes, diminuindo a inflamação local.",
+                    d: "Incorreto (por ser um mecanismo de ação). A solução salina, especialmente a isotônica, melhora a função ciliar, ajudando na eliminação de secreções."
+                }
+            },
+            {
+                question: "20. Um paciente com rinite alérgica grave e refratária ao tratamento com corticoides nasais e anti-histamínicos orais é considerado para um curso curto de corticosteroide sistêmico. Qual é a principal justificativa e precaução para o uso dessa classe de medicação neste contexto?",
+                options: {
+                    a: "Utilizado para promover um controle rápido e potente da inflamação grave, mas deve ser restrito a poucos dias devido ao risco significativo de efeitos adversos sistêmicos, como supressão adrenal e alterações metabólicas.",
+                    b: "Indicado como terapia de manutenção contínua em casos graves, pois sua eficácia supera os riscos, que são manejáveis com monitoramento da pressão arterial.",
+                    c: "Prescrito com o objetivo de curar a rinite alérgica, erradicando a resposta imune Th2, sendo necessário um ciclo de pelo menos 30 dias.",
+                    d: "Usado principalmente por seu efeito descongestionante, sendo uma alternativa mais segura que a pseudoefedrina em pacientes cardiopatas."
+                },
+                correctAnswer: 'a',
+                comments: {
+                    a: "Correto. Corticosteroides sistêmicos são reservados para \"resgate\" em quadros graves e refratários devido ao seu potente efeito anti-inflamatório. No entanto, seu uso deve ser de curta duração (geralmente 5 a 7 dias) por conta do alto risco de efeitos adversos sistêmicos quando usados cronicamente.",
+                    b: "Incorreto. O uso contínuo de corticoide sistêmico para rinite é inaceitável devido aos graves efeitos colaterais. Não é uma terapia de manutenção.",
+                    c: "Incorreto. O corticoide sistêmico não cura a doença alérgica e ciclos longos aumentam drasticamente os riscos.",
+                    d: "Incorreto. Embora tenha efeito descongestionante, seu principal mecanismo é anti-inflamatório. Não é mais seguro que a pseudoefedrina para cardiopatas, ambos requerem grande cautela."
+                }
+            },
+            // Bloco 5
+            {
+                question: "21. Um paciente de 25 anos, usuário de lentes de contato, apresenta-se com prurido ocular intenso e bilateral, hiperemia conjuntival, lacrimejamento e sensação de corpo estranho, principalmente na primavera. Ele não se queixa de dor ocular ou secreção purulenta. Qual é a terapia farmacológica de primeira linha mais adequada para este caso?",
+                options: {
+                    a: "Colírio de corticoide (dexametasona), para um rápido e potente alívio dos sintomas inflamatórios.",
+                    b: "Colírio com associação de anti-histamínico e vasoconstritor, para uso contínuo durante toda a estação, visando o controle da hiperemia.",
+                    c: "Colírio de dupla ação (ex: olopatadina ou cetotifeno), que combina efeito anti-histamínico para alívio rápido do prurido e estabilização da membrana do mastócito para efeito profilático.",
+                    d: "Anti-histamínico oral de segunda geração em monoterapia, pois o tratamento sistêmico é sempre preferível para manifestações atópicas oculares."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. Colírios de corticoide são reservados para casos graves e refratários, e seu uso deve ser de curto prazo e sob supervisão oftalmológica estrita devido ao risco de catarata e glaucoma.",
+                    b: "Incorreto. Vasoconstritores não devem ser usados continuamente pelo risco de efeito rebote (hiperemia rebote) e taquifilaxia.",
+                    c: "Correto. O documento aponta os colírios de dupla ação como primeira linha de tratamento. Eles oferecem o benefício do alívio rápido do prurido (ação anti-histamínica) e um efeito preventivo/de manutenção (estabilização dos mastócitos), sendo seguros para uso prolongado.",
+                    d: "Incorreto. O tratamento tópico (colírio) é mais eficaz e tem menos efeitos sistêmicos para os sintomas oculares isolados ou predominantes."
+                }
+            },
+            {
+                question: "22. A dor ocular é um sintoma incomum na conjuntivite alérgica. Sua presença deve alertar o médico para a possibilidade de outros diagnósticos. Qual das seguintes condições é um diagnóstico diferencial importante em um paciente com olho vermelho e dor, que requer encaminhamento oftalmológico urgente?",
+                options: {
+                    a: "Conjuntivite viral, que classicamente cursa com dor intensa e fotofobia.",
+                    b: "Hordéolo (terçol), que causa dor localizada na pálpebra, mas não no globo ocular.",
+                    c: "Glaucoma agudo de ângulo fechado, uma emergência médica caracterizada por dor ocular severa, visão turva e hiperemia.",
+                    d: "Síndrome do olho seco, cuja principal manifestação é dor intensa, superando o prurido e a ardência."
+                },
+                correctAnswer: 'c',
+                comments: {
+                    a: "Incorreto. Embora a conjuntivite viral possa causar desconforto, a dor geralmente não é tão intensa quanto a de uma condição de urgência como o glaucoma.",
+                    b: "Incorreto. A dor do hordéolo é bem localizada na pálpebra e não no globo ocular.",
+                    c: "Correto. O texto alerta que a dor ocular é um sinal de alarme. O glaucoma agudo de ângulo fechado é uma emergência oftalmológica clássica que se apresenta com dor ocular intensa, olho vermelho, náuseas e perda de visão, e deve ser prontamente diagnosticada e tratada.",
+                    d: "Incorreto. A síndrome do olho seco causa ardência e sensação de areia, mas dor severa não é a sua apresentação mais comum e aponta para quadros mais graves."
+                }
+            },
+            {
+                question: "23. Ao comparar as diferentes formas de conjuntivite alérgica, qual característica distingue a conjuntivite alérgica perene da sazonal?",
+                options: {
+                    a: "A perene é tipicamente unilateral, enquanto a sazonal é sempre bilateral.",
+                    b: "A perene é causada por alérgenos intradomiciliares (ácaros, mofo) e tem sintomas crônicos e menos intensos, enquanto a sazonal está ligada a pólens e tem picos de intensidade.",
+                    c: "A perene responde melhor a colírios de corticosteroides, enquanto a sazonal responde melhor a estabilizadores de mastócitos.",
+                    d: "A perene afeta exclusivamente adultos, enquanto a sazonal é a forma predominante em crianças."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. Ambas as formas são tipicamente bilaterais, embora um olho possa ser mais afetado.",
+                    b: "Correto. A classificação da conjuntivite alérgica depende da cronicidade e do tipo de alérgeno. A forma sazonal está ligada a alérgenos sazonais, como pólens. A forma perene está ligada à exposição contínua a alérgenos intradomiciliares (ácaros, fungos, pelos de animais), resultando em um quadro mais crônico e, por vezes, menos agudo.",
+                    c: "Incorreto. A escolha do tratamento baseia-se na gravidade dos sintomas, não na classificação sazonal vs. perene.",
+                    d: "Incorreto. Ambas as formas podem afetar crianças e adultos."
+                }
+            },
+            {
+                question: "24. Um paciente com rinoconjuntivite alérgica está em uso de um colírio estabilizador da membrana do mastócito (cromoglicato de sódio). Qual orientação é fundamental para o sucesso do tratamento com esta classe de fármaco?",
+                options: {
+                    a: "O paciente deve ser orientado a usar o colírio apenas durante as crises agudas de prurido, pois seu efeito é imediato e potente.",
+                    b: "O uso deve ser contínuo, 4 vezes ao dia, e o paciente deve ser informado que o início de ação pode levar de 5 a 14 dias, sendo um tratamento primariamente profilático.",
+                    c: "O colírio deve ser instilado apenas uma vez ao dia, preferencialmente à noite, e o paciente deve evitar coçar os olhos para não remover o medicamento.",
+                    d: "Esta medicação só é eficaz se associada a um anti-histamínico oral, pois sua ação depende da saturação dos receptores H1 sistêmicos."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. O efeito não é imediato. Ele não alivia uma crise já instalada, mas previne futuras crises.",
+                    b: "Correto. Os estabilizadores da membrana do mastócito, como o cromoglicato, não têm efeito imediato. Eles atuam profilaticamente, impedindo a degranulação dos mastócitos em exposições futuras. Por isso, seu uso deve ser contínuo, com múltiplas doses diárias, e o paciente precisa saber que o efeito terapêutico pleno pode demorar alguns dias para ser alcançado.",
+                    c: "Incorreto. A posologia é de múltiplas vezes ao dia (tipicamente 4x), e não apenas uma vez.",
+                    d: "Incorreto. Pode ser usado em monoterapia para profilaxia e sua ação é local, independente de anti-histamínicos sistêmicos."
+                }
+            },
+            {
+                question: "25. No tratamento da rinite alérgica em idosos, a escolha farmacológica deve ser particularmente cuidadosa. Por que os anti-histamínicos de primeira geração (ex: dexclorfeniramina) devem ser evitados nesta população?",
+                options: {
+                    a: "Pelo alto risco de hepatotoxicidade, uma vez que o metabolismo hepático está universalmente diminuído em idosos.",
+                    b: "Pelo seu potente efeito anticolinérgico, que pode causar sedação, confusão mental, boca seca e retenção urinária, e pelo risco de quedas.",
+                    c: "Pela sua baixa eficácia em controlar os sintomas de rinite em idosos, que possuem uma fisiopatologia distinta da rinite em jovens.",
+                    d: "Pelo risco elevado de desenvolverem rinite medicamentosa e efeito rebote, mesmo com o uso de formulações orais."
+                },
+                correctAnswer: 'b',
+                comments: {
+                    a: "Incorreto. Embora o metabolismo possa estar alterado, o principal problema não é a hepatotoxicidade, mas sim os efeitos no SNC e os efeitos anticolinérgicos.",
+                    b: "Correto. A principal razão para evitar anti-histamínicos de primeira geração em idosos é o seu perfil de efeitos adversos. Eles cruzam a barreira hematoencefálica, causando sedação e confusão. Seus fortes efeitos anticolinérgicos podem causar boca seca, constipação, visão turva e, perigosamente, retenção urinária (especialmente em homens com hiperplasia prostática). O risco de quedas é uma grande preocupação.",
+                    c: "Incorreto. Eles são eficazes, mas o perfil de risco supera o benefício em comparação com as alternativas de segunda geração.",
+                    d: "Incorreto. A rinite medicamentosa está associada ao uso de descongestionantes tópicos, não de anti-histamínicos orais."
+                }
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-card p-6';
+                questionDiv.id = `question-${index}`;
+
+                let optionsHTML = '';
+                for (const key in item.options) {
+                    optionsHTML += `
+                        <div id="option-${index}-${key}" class="option mt-3" onclick="selectOption(${index}, '${key}')">
+                            <span class="font-bold mr-2">${key.toUpperCase()}.</span>
+                            <span>${item.options[key]}</span>
+                        </div>
+                    `;
+                }
+
+                questionDiv.innerHTML = `
+                    <h2 class="text-lg font-semibold text-gray-700">${item.question}</h2>
+                    <div id="options-container-${index}" class="mt-4">${optionsHTML}</div>
+                    <div class="mt-5">
+                        <button id="btn-${index}" class="btn" onclick="checkAnswer(${index})" disabled>Verificar Resposta</button>
+                    </div>
+                    <div id="comments-container-${index}" class="mt-4 space-y-3" style="display: none;"></div>
+                `;
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+        
+        let selectedAnswers = {};
+
+        function selectOption(questionIndex, optionKey) {
+             if (document.getElementById(`options-container-${questionIndex}`).classList.contains('answered')) {
+                return;
+            }
+
+            // Remove selection from other options
+            const options = document.querySelectorAll(`#options-container-${questionIndex} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // Add selection to clicked option
+            document.getElementById(`option-${questionIndex}-${optionKey}`).classList.add('selected');
+            
+            selectedAnswers[questionIndex] = optionKey;
+            document.getElementById(`btn-${questionIndex}`).disabled = false;
+        }
+
+
+        function checkAnswer(questionIndex) {
+            const item = quizData[questionIndex];
+            const selectedOptionKey = selectedAnswers[questionIndex];
+            
+            if (!selectedOptionKey) return;
+            
+            const optionsContainer = document.getElementById(`options-container-${questionIndex}`);
+            optionsContainer.classList.add('answered'); // Prevents further clicks
+
+            const commentsContainer = document.getElementById(`comments-container-${questionIndex}`);
+            let commentsHTML = '';
+
+            for (const key in item.options) {
+                const optionDiv = document.getElementById(`option-${questionIndex}-${key}`);
+                let commentClass = 'comment-neutral';
+                
+                if (key === item.correctAnswer) {
+                     commentClass = 'comment-correct';
+                } else if (key === selectedOptionKey) {
+                     commentClass = 'comment-incorrect';
+                }
+
+                commentsHTML += `
+                    <div class="comment p-3 rounded-md ${commentClass}">
+                        <p class="font-bold text-sm">${key.toUpperCase()}: ${key === item.correctAnswer ? 'Correto' : 'Incorreto'}</p>
+                        <p class="text-sm text-gray-700">${item.comments[key]}</p>
+                    </div>
+                `;
+            }
+            
+            // Highlight options
+            const allOptions = optionsContainer.querySelectorAll('.option');
+            allOptions.forEach(opt => {
+                const optKey = opt.id.split('-')[2];
+                if (optKey === item.correctAnswer) {
+                    opt.classList.add('correct');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+
+            commentsContainer.innerHTML = commentsHTML;
+            commentsContainer.style.display = 'block';
+            document.getElementById(`btn-${questionIndex}`).style.display = 'none';
+        }
+
+        renderQuiz();
+    </script>
+
+</body>
+</html>
+
